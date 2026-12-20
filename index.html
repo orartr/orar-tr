@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orar TR</title>
+  <meta name="description" content="Orar TR ile sadece 9900 TL&#39;ye 1 saatte web siteniz hazır. 1 yıllık lisans ve vergiler dahil, hemen teslim." />
+  <meta property="og:title" content="Orar TR" />
+  <meta property="og:description" content="Orar TR ile sadece 9900 TL&#39;ye 1 saatte web siteniz hazır. 1 yıllık lisans ve vergiler dahil, hemen teslim." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./assets/logo_604bba9482bb.png" />
+
+  <link rel="icon" href="./assets/logo_604bba9482bb.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #4F46E5;
+      --accent: #06B6D4;
+      --bg: #0F172A;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --shadow-soft: 0 20px 50px -18px rgba(15, 23, 42, 0.22);
+      --shadow-card: 0 12px 32px -16px rgba(15, 23, 42, 0.18);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: #F1F5F9;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; }
+    .container { max-width: 1160px; margin: 0 auto; width: 100%; }
+
+    /* Sticky glass navbar */
+    header.nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      background: rgba(11, 15, 25, 0.80);
+      color: #F8FAFC;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      padding: 12px 20px;
+    }
+    header.nav .bar {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.025em;
+      min-width: 0;
+    }
+    .brand span.brand-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-logo {
+      height: 40px;
+      width: auto;
+      max-width: 140px;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+      flex-shrink: 0;
+    }
+    .brand-monogram {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 800;
+      box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-links a {
+      color: inherit;
+      opacity: 0.78;
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 600;
+      transition: opacity .2s ease;
+    }
+    .nav-links a:hover { opacity: 1; }
+    .nav-cta {
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #FFFFFF;
+      white-space: nowrap;
+      box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.35);
+      transition: transform .2s ease, filter .2s ease;
+    }
+    .nav-cta:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+    /* Sections & typography */
+    section { position: relative; padding: 88px 24px; overflow: hidden; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      border: 1px solid currentColor;
+      opacity: 0.85;
+    }
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+    h1 {
+      font-size: clamp(2.15rem, 4.8vw, 3.85rem);
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+    h3 { font-size: 1.18rem; font-weight: 700; letter-spacing: -0.015em; }
+    p.lead {
+      font-size: clamp(1.02rem, 1.8vw, 1.18rem);
+      opacity: 0.84;
+      max-width: 660px;
+      margin-bottom: 28px;
+    }
+    .section-head { max-width: 720px; margin-bottom: 40px; }
+
+    /* Buttons */
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #FFFFFF;
+      box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.35);
+      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .btn-ghost {
+      background: transparent;
+      color: inherit;
+      border: 1.5px solid currentColor;
+      opacity: 0.85;
+      box-shadow: none;
+    }
+    .btn-ghost:hover { opacity: 1; }
+
+    /* Hero with ambient glow & zero-crop auto-sized banner */
+    section.hero { padding: 72px 24px 88px; }
+    .hero-glow {
+      position: absolute;
+      inset: -120px -120px auto auto;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--primary) 0%, transparent 68%);
+      opacity: 0.18;
+      pointer-events: none;
+      filter: blur(28px);
+    }
+    .hero-glow-2 {
+      position: absolute;
+      inset: auto auto -140px -100px;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+      opacity: 0.15;
+      pointer-events: none;
+      filter: blur(32px);
+    }
+    .hero-stack {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 44px;
+      align-items: center;
+    }
+    .hero-stack.no-media {
+      grid-template-columns: 1fr;
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .hero-stack.no-media p.lead { margin-left: auto; margin-right: auto; }
+    .hero-stack.no-media .btn-row { justify-content: center; }
+
+    /* Uncropped media frame (auto-sizes to natural image aspect ratio!) */
+    .media-frame {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(128, 128, 128, 0.22);
+      background: rgba(128, 128, 128, 0.06);
+    }
+    .media-auto {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      object-fit: contain;
+    }
+    .media-cover {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .media-contain {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 520px;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+
+    /* Grids & cards */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 42px;
+      align-items: center;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      padding: 28px;
+      border-radius: 20px;
+      border: 1px solid rgba(128, 128, 128, 0.18);
+      box-shadow: var(--shadow-card);
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .card.light { background: rgba(255, 255, 255, 0.92); border-color: rgba(15, 23, 42, 0.09); }
+    .card.dark { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.12); backdrop-filter: blur(10px); }
+    .card:hover { transform: translateY(-4px); border-color: var(--primary); }
+    .card.featured {
+      border: 2px solid var(--primary);
+      position: relative;
+      transform: translateY(-4px);
+    }
+    .card-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .feature-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #FFFFFF;
+      margin-bottom: 16px;
+    }
+    .stat-num {
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .price-tag {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 10px 0;
+      letter-spacing: -0.02em;
+    }
+    .stars { color: #F59E0B; letter-spacing: 2px; font-size: 0.95rem; margin-bottom: 12px; }
+    .quote-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .avatar-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .gallery-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+    .gallery-body { padding: 20px; }
+    .cta-box {
+      padding: 56px 32px;
+      border-radius: 28px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #FFFFFF;
+      box-shadow: var(--shadow-soft);
+    }
+    .cta-box p.lead { margin-left: auto; margin-right: auto; opacity: 0.92; }
+    .contact-card {
+      padding: 36px;
+      border-radius: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+      align-items: center;
+    }
+
+    /* Footer */
+    footer.site-footer { padding: 56px 24px 40px; border-top: 1px solid rgba(128, 128, 128, 0.18); }
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+    }
+    .footer-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { color: inherit; opacity: 0.8; text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+    .footer-links a:hover { opacity: 1; text-decoration: underline; }
+
+    /* Permanent Orar TR Signature Bar */
+    .orar-signature {
+      background: #0B0D12;
+      color: #E2E8F0;
+      border-top: 2px solid #DC2626;
+      padding: 18px 24px;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+    .orar-signature .inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Subtle reveal animation */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+    @media (max-width: 820px) {
+      .hero-stack { grid-template-columns: 1fr; gap: 28px; }
+      .nav-links { display: none; }
+      section { padding: 62px 18px; }
+      section.hero { padding: 48px 18px 60px; }
+      .cta-box { padding: 40px 22px; }
+      .contact-card { padding: 26px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="bar">
+      <a class="brand" href="#">
+        <img class="brand-logo" src="./assets/logo_604bba9482bb.png" alt="Orar TR logosu" />
+        <span class="brand-name">Orar TR</span>
+      </a>
+      <nav class="nav-links" aria-label="Bölüm bağlantıları">
+        <a href="#ozellikler">Özellikler</a>
+        <a href="#fiyatlar">Planlar</a>
+      </nav>
+      <a class="nav-cta" href="#iletisim">İletişim</a>
+    </div>
+  </header>
+
+  <section class="hero" style="background:#0F172A;color:#F8FAFC;">
+    <div class="hero-glow"></div>
+    <div class="hero-glow-2"></div>
+    <div class="container hero-stack no-media">
+      <div>
+        <span class="eyebrow"><span class="eyebrow-dot"></span>Orar TR</span>
+        <h1>Orar TR ile 1 Saatte Web Siteniz Yayında</h1>
+        <p class="lead">Teknik detaylarla uğraşmayın, işinizi hemen dijitale taşıyın. Sadece 9900 TL, vergiler ve 1 yıllık lisans dahil başka ek ücret yok.</p>
+        
+        <div class="btn-row">
+          
+          <a class="btn btn-ghost" href="#iletisim">Detaylı Bilgi</a>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <section id="ozellikler" class="reveal" style="background:#1E293B;color:#F8FAFC;">
+    <div class="container">
+      <div class="section-head">
+        <h2>Neden Orar TR?</h2>
+        
+      </div>
+      <div class="grid"><article class="card dark"><div class="feature-num">01</div><h3>1 Saatte Teslim</h3><p style='opacity:.82;margin-top:8px;'>Ödemeniz ardından web siteniz tam 60 dakika içinde kullanıma hazır hale gelir.</p></article><article class="card dark"><div class="feature-num">02</div><h3>1 Yıllık Lisans Dahil</h3><p style='opacity:.82;margin-top:8px;'>Hosting, alan adı altyapısı ve tüm lisanslar ilk yıl için fiyata dahildir.</p></article><article class="card dark"><div class="feature-num">03</div><h3>Vergiler Dahil Fiyat</h3><p style='opacity:.82;margin-top:8px;'>9900 TL net fiyat. Sürpriz masraflar veya gizli maliyetlerle karşılaşmazsınız.</p></article></div>
+    </div>
+  </section>
+
+  <section class="reveal" style="background:#0F172A;color:#F8FAFC;;padding:64px 24px;">
+    <div class="container">
+      <h2 style='text-align:center;margin-bottom:30px;'>Orar TR Rakamlarla Başarınız</h2>
+      <div class="grid"></div>
+    </div>
+  </section>
+
+  <section id="fiyatlar" class="reveal" style="background:#1E293B;color:#F8FAFC;">
+    <div class="container">
+      <div class="section-head">
+        <h2>Tek ve Net Paket</h2>
+        
+      </div>
+      <div class="grid"><article class="card dark "><h3>Orar TR Full Paket</h3><div class='price-tag' style='color:#06B6D4'>9900 TL</div><p style='opacity:.82;margin-bottom:18px;'>1 Saat Teslim, 1 Yıllık Lisans Dahil, Vergiler Dahil, Mobil Uyumlu Tasarım</p><a class="btn" style="width:100%;" href="#iletisim">Planı Seç</a></article></div>
+    </div>
+  </section>
+
+  <section id="iletisim" class="reveal" style="background:#0F172A;color:#F8FAFC;">
+    <div class="container">
+      <div class="card dark contact-card">
+        <div>
+          <span class="eyebrow"><span class="eyebrow-dot"></span>İletişim</span>
+          <h2>Hemen İletişime Geçin</h2>
+          <p class="lead" style="margin-bottom:12px;">0532 740 03 62 numaralı hattımızdan 7/24 bilgi alabilirsiniz.</p>
+          <p style="opacity:.82;">Sorularınız için veya hemen sipariş vermek için sağ alttaki WhatsApp butonunu kullanabilir ya da doğrudan arayabilirsiniz.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-start;gap:14px;">
+          <a class="btn" href="https://wa.me/905327400362">WhatsApp ile Ulaş</a>
+          <small style="opacity:.68;">Orar TR • Hızlı dönüş ve profesyonel destek</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer" style="background:#090D16;color:#94A3B8;">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img class="brand-logo" src="./assets/logo_604bba9482bb.png" alt="Orar TR logosu" />
+          <strong style="font-size:1.08rem;">Orar TR</strong>
+        </div>
+        <p style="opacity:.76;max-width:460px;font-size:.94rem;">© 2026 • Orar TR</p>
+      </div>
+      <div class="footer-links"></div>
+    </div>
+  </footer>
+  <div class="orar-signature">
+    <div class="inner">
+      <strong style="color:#FFFFFF;letter-spacing:0.02em;">Orar <span style="color:#EF4444;">TR</span></strong>
+      <span style="opacity:0.5;">•</span>
+      <span style="opacity:0.88;">Dijital Dünyada Güçlü Adım</span>
+      <span style="opacity:0.5;">•</span>
+      <span style="opacity:0.72;">© 2026 Orar TR altyapısıyla oluşturuldu</span>
+    </div>
+  </div>
+  <script>
+    (function() {
+      var els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(function(e){ e.classList.add('in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(en) {
+          if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+        });
+      }, { threshold: 0.12 });
+      els.forEach(function(e){ io.observe(e); });
+    })();
+  </script>
+</body>
+</html>
