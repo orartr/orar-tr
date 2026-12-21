@@ -4,21 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Orar TR</title>
-  <meta name="description" content="Orar TR ile sadece 9900 TL&#39;ye 1 saatte web siteniz hazır. 1 yıllık lisans ve vergiler dahil, hemen teslim." />
+  <meta name="description" content="Kreatif ekipler ve yazılım stüdyoları için yüksek kontrastlı lansman şablonu." />
   <meta property="og:title" content="Orar TR" />
-  <meta property="og:description" content="Orar TR ile sadece 9900 TL&#39;ye 1 saatte web siteniz hazır. 1 yıllık lisans ve vergiler dahil, hemen teslim." />
+  <meta property="og:description" content="Kreatif ekipler ve yazılım stüdyoları için yüksek kontrastlı lansman şablonu." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://test50.orar.tr/assets/logo_604bba9482bb.png" />
-  <link rel="canonical" href="https://test50.orar.tr" />
-  <link rel="icon" href="assets/logo_604bba9482bb.png" />
+  <meta property="og:image" content="assets/logo_db5ef2db1adc.png" />
+
+  <link rel="icon" href="assets/logo_db5ef2db1adc.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --primary: #4F46E5;
-      --accent: #06B6D4;
-      --bg: #0F172A;
+      --accent: #EC4899;
+      --bg: #FFFFFF;
       --radius-lg: 24px;
       --radius-md: 16px;
       --shadow-soft: 0 20px 50px -18px rgba(15, 23, 42, 0.22);
@@ -29,7 +29,7 @@
     body {
       font-family: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       background: var(--bg);
-      color: #F1F5F9;
+      color: #0F172A;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
@@ -44,9 +44,9 @@
       z-index: 40;
       backdrop-filter: blur(18px) saturate(160%);
       -webkit-backdrop-filter: blur(18px) saturate(160%);
-      background: rgba(11, 15, 25, 0.80);
-      color: #F8FAFC;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      background: rgba(255, 255, 255, 0.84);
+      color: #0F172A;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
       padding: 12px 20px;
     }
     header.nav .bar {
@@ -395,6 +395,18 @@
     .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
     .footer-links a { color: inherit; opacity: 0.8; text-decoration: none; font-weight: 600; font-size: 0.92rem; }
     .footer-links a:hover { opacity: 1; text-decoration: underline; }
+    .section-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .card-link-wrap { margin-top: 16px; }
+    .card-link-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .card-link-inline:hover { text-decoration: underline; }
 
     /* Permanent Orar TR Signature Bar */
     .orar-signature {
@@ -415,6 +427,34 @@
       gap: 10px;
     }
 
+    /* Fixed Bottom-Right Floating WhatsApp & Phone Handset Buttons */
+    .floating-contact {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+    .fab-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      text-decoration: none;
+      box-shadow: 0 12px 26px -8px rgba(15, 23, 42, 0.45);
+      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .fab-btn:hover { transform: translateY(-2px) scale(1.06); filter: brightness(1.06); }
+    .fab-btn svg { width: 26px; height: 26px; fill: currentColor; }
+    .fab-phone { background: linear-gradient(135deg, #0284C7, #0EA5E9); }
+    .fab-whatsapp { background: linear-gradient(135deg, #16A34A, #25D366); }
+
     /* Subtle reveal animation */
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }
     .reveal.in { opacity: 1; transform: translateY(0); }
@@ -428,6 +468,9 @@
       section.hero { padding: 48px 18px 60px; }
       .cta-box { padding: 40px 22px; }
       .contact-card { padding: 26px 20px; }
+      .orar-signature { padding-bottom: 92px; }
+      .floating-contact { right: 14px; bottom: 14px; gap: 10px; }
+      .fab-btn { width: 50px; height: 50px; }
     }
   </style>
 </head>
@@ -435,91 +478,95 @@
   <header class="nav">
     <div class="bar">
       <a class="brand" href="#">
-        <img class="brand-logo" src="assets/logo_604bba9482bb.png" alt="Orar TR logosu" />
+        <img class="brand-logo" src="assets/logo_db5ef2db1adc.png" alt="Orar TR logosu" />
         <span class="brand-name">Orar TR</span>
       </a>
       <nav class="nav-links" aria-label="Bölüm bağlantıları">
-        <a href="#ozellikler">Özellikler</a>
+        <a href="#hakkimizda">Hakkımızda</a>
         <a href="#fiyatlar">Planlar</a>
       </nav>
       <a class="nav-cta" href="#iletisim">İletişim</a>
     </div>
   </header>
 
-  <section class="hero" style="background:#0F172A;color:#F8FAFC;">
+  <section class="hero" style="background:#0A0A0A;color:#FAFAFA;">
     <div class="hero-glow"></div>
     <div class="hero-glow-2"></div>
     <div class="container hero-stack ">
       <div>
         <span class="eyebrow"><span class="eyebrow-dot"></span>Orar TR</span>
-        <h1>Orar TR ile 1 Saatte Web Siteniz Yayında</h1>
-        <p class="lead">Teknik detaylarla uğraşmayın, işinizi hemen dijitale taşıyın. Sadece 9900 TL, vergiler ve 1 yıllık lisans dahil başka ek ücret yok.</p>
-        
+        <h1>Yazılım ve Uygulama Geliştirme Hizmetleri</h1>
+        <p class="lead">İşinizi Dijital Dünyaya Taşıyın!</p>
+        <p style="opacity:.82;margin-bottom:24px;max-width:600px;">AGT Dijital ile işletmenize özel, modern, hızlı ve mobil uyumlu web sitelerine sahip olun. Profesyonel tasarım, domain ve hosting dahil avantajlı paketlerle dijital dünyada yerinizi hemen alın.</p>
         <div class="btn-row">
-          <a class="btn" href="tel:05327400362">Hemen Ara</a>
+          <a class="btn" href="https://wa.me/905327400362" target="_blank" rel="noopener noreferrer">WhatsApp İletişim</a>
           <a class="btn btn-ghost" href="#iletisim">Detaylı Bilgi</a>
         </div>
       </div>
-      <div class="media-frame"><img class="media-auto" src="assets/img_a05603233e28.jpg" alt="Orar TR ile 1 Saatte Web Siteniz Yayında" loading="eager" decoding="async" /></div>
+      <div class="media-frame"><img class="media-auto" src="assets/img_396d1361ed7e.jpg" alt="Yazılım ve Uygulama Geliştirme Hizmetleri" loading="eager" decoding="async" /></div>
     </div>
   </section>
 
-  <section id="ozellikler" class="reveal" style="background:#1E293B;color:#F8FAFC;">
-    <div class="container">
-      <div class="section-head">
-        <h2>Neden Orar TR?</h2>
+  <section id="hakkimizda" class="reveal" style="background:#0A0A0A;color:#FAFAFA;">
+    <div class="container two-col">
+      <div>
+        <span class="eyebrow"><span class="eyebrow-dot"></span>Hakkımızda</span>
+        <h2>Dijital Dünyada Fark Yaratan Hikayemiz</h2>
+        <p style='color:#EC4899;font-weight:700;margin-bottom:14px;'>Hayalinizdeki Web Sitesi, Ulaşılabilir Fiyatlarla. AGT Dijital ile İnternette Güçlü Bir Başlangıç Yapın!</p>
+        <p class="lead" style="margin-bottom:20px;">AGT Dijital ile işletmenize özel, modern, hızlı ve mobil uyumlu web sitelerine sahip olun. Profesyonel tasarım, domain ve hosting dahil avantajlı paketlerle dijital dünyada yerinizi hemen alın.</p>
         
       </div>
-      <div class="media-frame" style="margin-bottom:28px;"><img class="media-auto" src="assets/img_0befe46045fb.jpg" alt="Neden Orar TR?" loading="lazy" /></div>
-      <div class="grid"><article class="card dark"><div class="feature-num">01</div><h3>1 Saatte Teslim</h3><p style='opacity:.82;margin-top:8px;'>Ödemeniz ardından web siteniz tam 60 dakika içinde kullanıma hazır hale gelir.</p></article><article class="card dark"><div class="feature-num">02</div><h3>1 Yıllık Lisans Dahil</h3><p style='opacity:.82;margin-top:8px;'>Hosting, alan adı altyapısı ve tüm lisanslar ilk yıl için fiyata dahildir.</p></article><article class="card dark"><div class="feature-num">03</div><h3>Vergiler Dahil Fiyat</h3><p style='opacity:.82;margin-top:8px;'>9900 TL net fiyat. Sürpriz masraflar veya gizli maliyetlerle karşılaşmazsınız.</p></article></div>
+      
     </div>
   </section>
 
   <section class="reveal" style="background:#0F172A;color:#F8FAFC;;padding:64px 24px;">
     <div class="container">
-      <h2 style='text-align:center;margin-bottom:30px;'>Orar TR ile Dijitalde Rakamlarla Fark Yaratan Hız</h2>
-      <div class="media-frame" style="margin-bottom:28px;"><img class="media-auto" src="assets/img_0ec74fbb6b8b.jpg" alt="Orar TR ile Dijitalde Rakamlarla Fark Yaratan Hız" loading="lazy" /></div>
-      <div class="grid"></div>
+      <h2 style='text-align:center;margin-bottom:30px;'>Etkimiz</h2>
+      
+      <div class="grid"><div class="card dark" style="text-align:center;"><div class="stat-num">120+</div><p style="font-weight:600;opacity:.82;">Tamamlanan Proje</p></div><div class="card dark" style="text-align:center;"><div class="stat-num">98%</div><p style="font-weight:600;opacity:.82;">Müşteri Memnuniyeti</p></div><div class="card dark" style="text-align:center;"><div class="stat-num">24/7</div><p style="font-weight:600;opacity:.82;">Destek</p></div></div>
+      
     </div>
   </section>
 
-  <section id="fiyatlar" class="reveal" style="background:#1E293B;color:#F8FAFC;">
+  <section id="fiyatlar" class="reveal" style="background:#0A0A0A;color:#FFFFFF;">
     <div class="container">
       <div class="section-head">
-        <h2>Tek ve Net Paket</h2>
-        
+        <h2>Web Site</h2>
+        <p class='lead' style='margin-bottom:0'>Modern, mobil uyumlu ve profesyonel web sitesi. Domain ve hosting dahil, 1 yıllık lisans, 6 revize hakkı ve tüm vergiler dahil yalnızca 700 TL!</p>
       </div>
+      <div class="media-frame" style="margin-bottom:28px;"><img class="media-auto" src="assets/img_5abd5825aef4.jpg" alt="Web Site" loading="lazy" /></div>
+      <div class="grid"><article class="card dark "><h3>700.00  TRY 1 Yıllık Lisans Vergiler Dahil</h3><a class="btn" style="width:100%;" href="https://talepler.orar.tr/forms/agt-dijital-fnd8/" target="_blank" rel="noopener noreferrer">Online Sipariş</a></article></div>
       
-      <div class="grid"><article class="card dark "><h3>Orar TR Full Paket</h3><div class='price-tag' style='color:#06B6D4'>9900 TL</div><p style='opacity:.82;margin-bottom:18px;'>1 Saat Teslim, 1 Yıllık Lisans Dahil, Vergiler Dahil, Mobil Uyumlu Tasarım</p><a class="btn" style="width:100%;" href="#iletisim">Planı Seç</a></article></div>
     </div>
   </section>
 
-  <section id="iletisim" class="reveal" style="background:#0F172A;color:#F8FAFC;">
+  <section id="iletisim" class="reveal" style="background:#1E293B;color:#F8FAFC;">
     <div class="container">
       
       <div class="card dark contact-card">
         <div>
           <span class="eyebrow"><span class="eyebrow-dot"></span>İletişim</span>
-          <h2>Hemen İletişime Geçin</h2>
-          <p class="lead" style="margin-bottom:12px;">0532 740 03 62 numaralı hattımızdan 7/24 bilgi alabilirsiniz.</p>
-          <p style="opacity:.82;">Sorularınız için veya hemen sipariş vermek için sağ alttaki WhatsApp butonunu kullanabilir ya da doğrudan arayabilirsiniz.</p>
+          <h2>İletişim Bilgilerimiz</h2>
+          <p class="lead" style="margin-bottom:12px;">Bize Her Zaman Yazabilirsiniz</p>
+          <p style="opacity:.82;">Esence Caddesi Kocasinan Kayseri, Türkiye 38080 Turgut Reis</p>
         </div>
         <div style="display:flex;flex-direction:column;align-items:flex-start;gap:14px;">
-          <a class="btn" href="https://wa.me/905327400362">WhatsApp ile Ulaş</a>
+          <a class="btn" href="mailto:info@agtdijital.com">E-Posta Adresimiz</a>
           <small style="opacity:.68;">Orar TR • Hızlı dönüş ve profesyonel destek</small>
         </div>
       </div>
     </div>
   </section>
 
-  <footer class="site-footer" style="background:#090D16;color:#94A3B8;">
+  <footer class="site-footer" style="background:#0B0D12;color:#E2E8F0;">
     <div class="container footer-grid">
       <div>
         <div class="footer-brand">
-          <img class="brand-logo" src="assets/logo_604bba9482bb.png" alt="Orar TR logosu" />
-          <strong style="font-size:1.08rem;">Orar TR</strong>
+          <img class="brand-logo" src="assets/logo_db5ef2db1adc.png" alt="Orar TR logosu" />
+          <strong style="font-size:1.08rem;">Agt Dijital</strong>
         </div>
-        <p style="opacity:.76;max-width:460px;font-size:.94rem;">© 2026 • Orar TR</p>
+        <p style="opacity:.76;max-width:460px;font-size:.94rem;">© 2026 Agt Dijital • Dijital Dünyada Güçlü Adım • Orar TR</p>
       </div>
       <div class="footer-links"></div>
     </div>
@@ -532,6 +579,10 @@
       <span style="opacity:0.5;">•</span>
       <span style="opacity:0.72;">© 2026 Orar TR altyapısıyla oluşturuldu</span>
     </div>
+  </div>
+  <div class="floating-contact" aria-label="Hızlı iletişim">
+    <a class="fab-btn fab-phone" href="tel:+905327400362" aria-label="Ara: +905327400362" title="Ara: +905327400362"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24 11.36 11.36 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.36 11.36 0 0 0 .57 3.57 1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg></a>
+    <a class="fab-btn fab-whatsapp" href="https://wa.me/905327400362" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp: +905327400362" title="WhatsApp: +905327400362"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.46 0 .1 5.36.1 11.95c0 2.1.55 4.16 1.6 5.97L0 24l6.25-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.49-8.41zM12.06 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.85 9.85 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.89-9.9 9.89zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg></a>
   </div>
   <script>
     (function() {
